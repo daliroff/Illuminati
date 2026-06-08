@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Browse all 394 INWO (Illuminati: New World Order) cards by Steve Jackson Games — searchable, filterable, with favorites and statistics.">
+<title>The Pyramid Archive — INWO Card Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#e8e2d0;--bg:#0a0c10;--panel:#12151c;--gold:#c9a227;--red:#b3402f;--line:#2a2f3a;--dim:#8b8470;--green:#3f7d5c;--blue:#3b5ea8;--purple:#9a6cc0;--orange:#c98a3a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Oswald',sans-serif;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 15% 10%,rgba(201,162,39,.06),transparent 40%),radial-gradient(circle at 85% 90%,rgba(59,94,168,.07),transparent 45%)}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:999;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.025) 2px,rgba(0,0,0,.025) 4px)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px 80px}
+
+/* HEADER */
+header{position:relative;padding:52px 16px 30px;text-align:center;border-bottom:1px solid var(--line)}
+.eye{font-size:46px;display:block;filter:drop-shadow(0 0 18px rgba(201,162,39,.55));animation:pulse-eye 3.5s ease-in-out infinite}
+@keyframes pulse-eye{0%,100%{filter:drop-shadow(0 0 12px rgba(201,162,39,.4))}50%{filter:drop-shadow(0 0 30px rgba(201,162,39,.85))}}
+.stamp{display:inline-block;font-family:'Special Elite',monospace;font-size:10px;letter-spacing:3px;color:var(--red);
+  border:2px solid var(--red);padding:3px 11px;transform:rotate(-3deg);opacity:.85;margin:10px 0 16px}
+h1{font-weight:700;font-size:clamp(28px,6vw,54px);letter-spacing:5px;text-transform:uppercase;line-height:.96;
+  background:linear-gradient(180deg,#f3ecd6,#c9a227);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--dim);margin-top:12px}
+.sub b{color:var(--gold)}
+.note{max-width:660px;margin:16px auto 0;font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:1.6;
+  color:#928c78;border-left:2px solid var(--gold);padding:8px 0 8px 14px;text-align:left}
+.header-actions{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.btn{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;
+  padding:8px 14px;border:1px solid var(--line);background:var(--panel);color:var(--dim);
+  cursor:pointer;border-radius:3px;transition:.15s;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{color:var(--ink);border-color:#3d4654}
+.btn.gold{border-color:rgba(201,162,39,.5);color:var(--gold)}
+.btn.gold:hover{background:rgba(201,162,39,.1);border-color:var(--gold)}
+.btn.red{border-color:rgba(179,64,47,.5);color:#e06050}
+.btn.red:hover{background:rgba(179,64,47,.12)}
+
+/* STATS PANEL */
+.stats-bar{border-bottom:1px solid var(--line);background:rgba(10,12,16,.85);overflow:hidden;max-height:0;transition:max-height .35s ease}
+.stats-bar.open{max-height:240px}
+.stats-inner{padding:18px 16px;display:flex;gap:20px;flex-wrap:wrap;justify-content:center;max-width:1280px;margin:0 auto}
+.stat-group{text-align:center;min-width:50px}
+.stat-label{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.stat-val{font-weight:700;font-size:20px;line-height:1}
+.rarity-row{width:100%;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+.rarity-pip{font-family:'IBM Plex Mono',monospace;font-size:10px;padding:3px 9px;border-radius:2px;border:1px solid;letter-spacing:.5px}
+
+/* CONTROLS */
+.controls{position:sticky;top:0;z-index:30;background:rgba(10,12,16,.97);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:22px}
+.controls .wrap{padding-bottom:0}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#search{flex:1;min-width:200px;background:var(--panel);border:1px solid var(--line);color:var(--ink);
+  padding:11px 14px;font-family:'IBM Plex Mono',monospace;font-size:14px;border-radius:3px;outline:none;transition:.15s}
+#search:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,162,39,.15)}
+#search::placeholder{color:#4a5060}
+.count{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--dim);white-space:nowrap}
+.ctrl-row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.chip{font-weight:500;font-size:11px;letter-spacing:.8px;text-transform:uppercase;padding:6px 10px;
+  border:1px solid var(--line);background:var(--panel);color:var(--dim);cursor:pointer;border-radius:2px;transition:.15s;white-space:nowrap}
+.chip:hover{color:var(--ink);border-color:#3d4654}
+.chip.on{background:var(--gold);color:#0a0c10;border-color:var(--gold);font-weight:600}
+.chip.fav-chip.on{background:#b3402f;border-color:#b3402f;color:#fff}
+.sort-select{background:var(--panel);border:1px solid var(--line);color:var(--dim);padding:6px 10px;
+  font-family:'IBM Plex Mono',monospace;font-size:11px;border-radius:2px;cursor:pointer;outline:none;transition:.15s}
+.sort-select:focus{border-color:var(--gold);color:var(--ink)}
+.view-toggle{display:flex;gap:3px}
+.view-btn{background:var(--panel);border:1px solid var(--line);color:var(--dim);padding:6px 9px;
+  cursor:pointer;border-radius:2px;font-size:15px;line-height:1;transition:.15s}
+.view-btn.on{border-color:var(--gold);color:var(--gold)}
+.view-btn:hover:not(.on){color:var(--ink)}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.grid.list-view{grid-template-columns:1fr;gap:7px}
+.card{position:relative;cursor:pointer;border-radius:6px;overflow:hidden;background:var(--panel);
+  border:1px solid var(--line);transition:transform .18s,border-color .18s,box-shadow .18s;animation:rise .4s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-5px);border-color:var(--accent,var(--gold));
+  box-shadow:0 12px 36px rgba(0,0,0,.65),0 0 24px rgba(0,0,0,.2)}
+.card img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover;background:#1a1d26}
+.cap{padding:9px 10px 11px}
+.cn{font-weight:600;font-size:14px;line-height:1.15;letter-spacing:.3px}
+.ct{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent,#888);margin-top:3px}
+.card-badges{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.rarity-badge{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.8px;text-transform:uppercase;
+  padding:2px 5px;border-radius:2px;border:1px solid}
+.fav-btn{position:absolute;top:8px;right:8px;background:rgba(10,12,16,.78);border:1px solid rgba(255,255,255,.1);
+  border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:15px;opacity:0;transition:opacity .15s,transform .15s,border-color .15s;z-index:2}
+.card:hover .fav-btn{opacity:1}
+.fav-btn.active{opacity:1;color:#e05555;border-color:rgba(224,85,85,.4)}
+.fav-btn:hover{transform:scale(1.18);border-color:#e05555}
+
+/* LIST VIEW */
+.grid.list-view .card{display:flex;flex-direction:row;border-radius:4px;animation-duration:.25s}
+.grid.list-view .card:hover{transform:none;box-shadow:0 2px 12px rgba(0,0,0,.4)}
+.grid.list-view .card img{width:54px;flex-shrink:0;aspect-ratio:3/4;object-fit:cover;border-radius:3px 0 0 3px}
+.grid.list-view .cap{display:flex;flex-direction:column;justify-content:center;padding:8px 12px;flex:1;min-width:0}
+.grid.list-view .cn{font-size:13px}
+.grid.list-view .card-badges{margin-top:4px}
+.grid.list-view .fav-btn{top:50%;transform:translateY(-50%);right:10px}
+.grid.list-view .card:hover .fav-btn{transform:translateY(-50%) scale(1)}
+.grid.list-view .fav-btn:hover{transform:translateY(-50%) scale(1.18)}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:18px;
+  background:rgba(4,5,8,.93);backdrop-filter:blur(10px)}
+.modal.show{display:flex;animation:fade .2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.mbox{background:linear-gradient(155deg,#14171f,#0e1116);border:1px solid rgba(201,162,39,.5);border-radius:10px;
+  max-width:820px;width:100%;max-height:92vh;overflow:auto;display:flex;gap:26px;padding:28px;
+  animation:pop .25s;position:relative}
+@keyframes pop{from{transform:scale(.93);opacity:0}to{transform:scale(1);opacity:1}}
+.mimg-wrap{position:relative;flex-shrink:0;align-self:flex-start}
+.mbox img#mimg{width:280px;max-width:38vw;border-radius:7px;border:1px solid var(--line);display:block;
+  cursor:zoom-in;transition:transform .2s,box-shadow .2s}
+.mbox img#mimg:hover{transform:scale(1.03);box-shadow:0 8px 30px rgba(0,0,0,.6)}
+.minfo{flex:1;min-width:190px}
+.mclose{position:absolute;top:14px;right:18px;background:none;border:none;color:var(--dim);
+  font-size:28px;cursor:pointer;line-height:1;z-index:5;padding:4px}
+.mclose:hover{color:var(--red)}
+.mt{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase}
+.mn{font-weight:700;font-size:25px;letter-spacing:.5px;margin:5px 0 10px;line-height:1.05}
+.md{font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.68;color:#cfc8b3}
+.mf{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);margin-top:14px;display:flex;gap:16px;flex-wrap:wrap}
+.mf span b{color:var(--ink)}
+.modal-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.mfav-btn{padding:8px 14px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--dim);
+  cursor:pointer;border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px;
+  text-transform:uppercase;transition:.15s;display:inline-flex;align-items:center;gap:6px}
+.mfav-btn:hover,.mfav-btn.active{border-color:#e05555;color:#e05555;background:rgba(224,85,85,.07)}
+.mshare-btn{padding:8px 14px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--dim);
+  cursor:pointer;border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px;
+  text-transform:uppercase;transition:.15s}
+.mshare-btn:hover{border-color:var(--gold);color:var(--gold)}
+.modal-nav{display:flex;gap:8px;margin-top:14px}
+.mnav-btn{flex:1;padding:9px;background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--dim);
+  cursor:pointer;border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.8px;
+  text-transform:uppercase;transition:.15s}
+.mnav-btn:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+.mnav-btn:disabled{opacity:.28;cursor:default}
+.mnav-hint{font-family:'IBM Plex Mono',monospace;font-size:9px;color:#3d4654;text-align:center;margin-top:7px;letter-spacing:.5px}
+
+/* ZOOM OVERLAY */
+.zoom-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.96);display:none;
+  align-items:center;justify-content:center;cursor:zoom-out}
+.zoom-overlay.show{display:flex;animation:fade .18s}
+.zoom-overlay img{max-width:88vw;max-height:88vh;border-radius:8px;animation:pop .2s;
+  box-shadow:0 0 60px rgba(0,0,0,.8)}
+
+/* NO RESULT */
+.noresult{grid-column:1/-1;text-align:center;padding:70px 20px;font-family:'IBM Plex Mono',monospace;color:var(--dim)}
+.noresult .nr-eye{font-size:36px;margin-bottom:14px;opacity:.35}
+
+/* TOAST */
+.toast{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);z-index:300;
+  background:var(--panel);border:1px solid var(--gold);color:var(--ink);padding:10px 20px;border-radius:4px;
+  font-family:'IBM Plex Mono',monospace;font-size:12px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+
+/* BACK TO TOP */
+.back-top{position:fixed;bottom:28px;right:24px;z-index:50;background:var(--panel);border:1px solid var(--gold);
+  color:var(--gold);width:40px;height:40px;border-radius:4px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:18px;opacity:0;pointer-events:none;transition:opacity .2s;font-weight:700}
+.back-top.vis{opacity:1;pointer-events:all}
+.back-top:hover{background:rgba(201,162,39,.12)}
+
+/* SEARCH HIGHLIGHT */
+mark{background:rgba(201,162,39,.22);color:var(--gold);border-radius:2px;padding:0 1px}
+
+/* FOOTER */
+.footer{text-align:center;margin-top:46px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#4a5060;line-height:1.8}
+.footer a{color:var(--dim);text-decoration:none}
+.footer a:hover{color:var(--gold)}
+
+/* RESPONSIVE */
+@media(max-width:620px){
+  .mbox{flex-direction:column;padding:18px}
+  .mbox img#mimg{width:100%;max-width:none}
+  .modal-nav{flex-direction:row}
+  .header-actions{gap:7px}
+  .btn{font-size:10px;padding:7px 10px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+}
+@media(max-width:400px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="eye">👁️</span>
+  <br><span class="stamp">DECLASSIFIED · EYES ONLY</span>
+  <h1>The Pyramid Archive</h1>
+  <p class="sub"><b>Illuminati: New World Order</b> (Steve Jackson Games) · <b id="total">0</b> cards with original art</p>
+  <p class="note">A satirical card game. Apparent "predictions" (Epidemic, Terrorist Nuke, Pentagon) are coincidence: the deck covers nearly every disaster and conspiracy imaginable, so resemblance to real events is pattern-matching, not prophecy. Includes US and German-edition cards.</p>
+  <div class="header-actions">
+    <button class="btn gold" id="randomBtn">🎲 Random Card</button>
+    <button class="btn" id="statsBtn">📊 Statistics</button>
+    <button class="btn red" id="favHeaderBtn">♥ Favorites (<span id="favCount">0</span>)</button>
+  </div>
+</header>
+
+<div class="stats-bar" id="statsBar">
+  <div class="stats-inner" id="statsInner"></div>
+</div>
+
+<div class="controls"><div class="wrap">
+  <div class="searchrow">
+    <input id="search" type="text" placeholder="Search by name or description…" autocomplete="off">
+    <span class="count" id="count"></span>
+  </div>
+  <div class="ctrl-row2">
+    <div class="filters" id="filters"></div>
+    <select class="sort-select" id="sortSel">
+      <option value="default">Sort: Default</option>
+      <option value="az">Name A → Z</option>
+      <option value="za">Name Z → A</option>
+      <option value="rarity-asc">Rarity: Common first</option>
+      <option value="rarity-desc">Rarity: Rare first</option>
+      <option value="type">By Type</option>
+    </select>
+    <div class="view-toggle">
+      <button class="view-btn on" id="viewGrid" title="Grid view">⊞</button>
+      <button class="view-btn" id="viewList" title="List view">☰</button>
+    </div>
+  </div>
+</div></div>
+
+<div class="wrap">
+  <div class="grid" id="grid"></div>
+  <div class="footer">
+    Card images &amp; data from the collection PDF. Original art © Steve Jackson Games.<br>
+    For official rules see <a href="https://sjgames.com/inwo" target="_blank" rel="noopener">sjgames.com/inwo</a>.
+    <br><br>Fnord.
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="mbox" id="mbox">
+    <button class="mclose" id="mclose">×</button>
+    <div class="mimg-wrap">
+      <img id="mimg" src="" alt="">
+    </div>
+    <div class="minfo">
+      <div class="mt" id="mt"></div>
+      <div class="mn" id="mn"></div>
+      <div class="md" id="md"></div>
+      <div class="mf" id="mf"></div>
+      <div class="modal-actions">
+        <button class="mfav-btn" id="mfavBtn">♡ Favorites</button>
+        <button class="mshare-btn" id="mshareBtn">⎘ Copy Link</button>
+      </div>
+      <div class="modal-nav">
+        <button class="mnav-btn" id="mprev">← Prev</button>
+        <button class="mnav-btn" id="mnext">Next →</button>
+      </div>
+      <div class="mnav-hint">Arrow keys navigate · Esc to close</div>
+    </div>
+  </div>
+</div>
+
+<div class="zoom-overlay" id="zoomOverlay">
+  <img id="zoomImg" src="" alt="">
+</div>
+
+<div class="toast" id="toast"></div>
+<button class="back-top" id="backTop" title="Back to top">↑</button>
+
+<script>
+const DATA=[{"img":"images/card_237.jpg","n":"18 1/2-Minute Gap","t":"Plot","f":"R","d":"A Watergate-themed Plot erasing evidence (cancels another plot)."},{"img":"images/card_366.jpg","n":"A.M.A.","t":"Group","f":"C","d":"The American Medical Association — a establishment medical Group."},{"img":"images/card_007.jpg","n":"Adepts of Hermes","t":"Illuminati","f":"I","d":"An Illuminati faction built around alchemy and the pursuit of hidden knowledge. Powerful at controlling magical and weird groups."},{"img":"images/card_208.jpg","n":"Agent In Place","t":"Plot","f":"C","d":"A Plot embedding a secret agent in a group."},{"img":"images/card_049.jpg","n":"Air Magic","t":"Plot","f":"U","d":"A magical Plot boosting attacks."},{"img":"images/card_142.jpg","n":"Air Magic","t":"Plot","f":"U","d":"A magical Plot boosting attacks."},{"img":"images/card_239.jpg","n":"Al Gore","t":"Personality","f":"C","d":"A satirical Personality card of the U.S. Vice President, usable to influence groups."},{"img":"images/card_045.jpg","n":"Albino Alligators","t":"Plot","f":"C","d":"A sewer-legend Plot, weird flavor."},{"img":"images/card_362.jpg","n":"Alien Abduction","t":"Plot","f":"","d":""},{"img":"images/card_123.jpg","n":"Alternate Goals","t":"Plot","f":"C","d":"A Plot allowing a player to swap their secret Goal."},{"img":"images/card_287.jpg","n":"An Offer You Can't Refuse","t":"Plot","f":"R","d":"A mafia-coercion Plot."},{"img":"images/card_195.jpg","n":"And STAY Dead!","t":"Plot","f":"C","d":"A Plot ensuring a destroyed group cannot return."},{"img":"images/card_200.jpg","n":"Annual Convention","t":"Plot","f":"R","d":"A Plot gathering groups for a bonus."},{"img":"images/card_137.jpg","n":"Ark of the Covenant","t":"Resource","f":"R","d":"A legendary Resource granting religious and magical power."},{"img":"images/card_152.jpg","n":"Assertiveness Training","t":"Plot","f":"C","d":"A Plot boosting a group's power."},{"img":"images/card_000.jpg","n":"Atlantis","t":"Illuminati","f":"","d":""},{"img":"images/card_109.jpg","n":"Atomic Monster","t":"Disaster","f":"C","d":"A giant irradiated creature rampages through a Place. A Disaster attack to destroy, mocking 1950s monster films."},{"img":"images/card_329.jpg","n":"B.A.T.F.","t":"Group","f":"U","d":"The Bureau of Alcohol, Tobacco and Firearms — a government enforcement Group."},{"img":"images/card_267.jpg","n":"Backfire","t":"Plot","f":"","d":""},{"img":"images/card_194.jpg","n":"Backlash","t":"Plot","f":"C","d":"A Plot turning an action against its user."},{"img":"images/card_341.jpg","n":"Bait and Switch","t":"Plot","f":"","d":""},{"img":"images/card_044.jpg","n":"Bank Merger","t":"Plot","f":"U","d":"A Plot consolidating financial groups under one control."},{"img":"images/card_309.jpg","n":"Bank of England","t":"Group","f":"R","d":"A central-banking Group, favored by money Illuminati."},{"img":"images/card_010.jpg","n":"Bavarian Illuminati","t":"Illuminati","f":"I","d":"The classic conspiratorial Illuminati. The all-purpose power player, strong at taking control of governments and media."},{"img":"images/card_120.jpg","n":"Benefit Concert","t":"Plot","f":"C","d":"A fundraising Plot."},{"img":"images/card_004.jpg","n":"Bermuda Triangle","t":"Illuminati","f":"I","d":"A reality-warping Illuminati faction that can shuffle and rearrange the structure of play itself."},{"img":"images/card_377.jpg","n":"Big Media","t":"Group","f":"C","d":"A mass-media Group with broad influence."},{"img":"images/card_344.jpg","n":"Bigfoot","t":"Resource","f":"C","d":"A cryptid Resource."},{"img":"images/card_323.jpg","n":"Bill Clinton","t":"Personality","f":"C","d":"A Personality card of the U.S. President as a political power piece."},{"img":"images/card_245.jpg","n":"Bimbo at Eleven","t":"Plot","f":"C","d":"A tabloid-scandal Plot."},{"img":"images/card_092.jpg","n":"Bjørne","t":"Card","f":"","d":""},{"img":"images/card_256.jpg","n":"Blood, Toil, Tears and Sweat","t":"Plot","f":"C","d":"A morale-boosting Plot."},{"img":"images/card_124.jpg","n":"Bodyguard","t":"Plot","f":"R","d":"A Plot protecting a Personality from assassination."},{"img":"images/card_211.jpg","n":"Book of Kells","t":"Resource","f":"U","d":"A sacred manuscript Resource."},{"img":"images/card_145.jpg","n":"Botched Contact","t":"Plot","f":"U","d":"A Plot disrupting a link."},{"img":"images/card_339.jpg","n":"Boy Sprouts","t":"Group","f":"C","d":"A parody of the Boy Scouts."},{"img":"images/card_283.jpg","n":"Brauereien","t":"Group","f":"","d":""},{"img":"images/card_330.jpg","n":"Brazil","t":"Place","f":"C","d":"A national Place card that can be controlled or attacked."},{"img":"images/card_101.jpg","n":"Bribery","t":"Plot","f":"U","d":"A money Plot to influence a group."},{"img":"images/card_331.jpg","n":"Bundesverfassungsgericht","t":"Group","f":"","d":""},{"img":"images/card_127.jpg","n":"Burschenschaften","t":"Group","f":"","d":""},{"img":"images/card_335.jpg","n":"C.I.A.","t":"Group","f":"R","d":"The Central Intelligence Agency — a powerful government Group."},{"img":"images/card_274.jpg","n":"Cable TV","t":"Group","f":"C","d":"A media-distribution Group."},{"img":"images/card_333.jpg","n":"California","t":"Place","f":"C","d":"A U.S. Place card, prone to Earthquake disasters."},{"img":"images/card_324.jpg","n":"Canada","t":"Place","f":"R","d":"A national Place card."},{"img":"images/card_133.jpg","n":"Car Bomb","t":"Assassination","f":"C","d":"An Assassination plot used to eliminate a Personality."},{"img":"images/card_353.jpg","n":"Cattle Mutilators","t":"Group","f":"R","d":"A weird UFO-linked Group."},{"img":"images/card_216.jpg","n":"Celebrity Spokesman","t":"Plot","f":"U","d":"A media-influence Plot."},{"img":"images/card_166.jpg","n":"Censorship","t":"Plot","f":"U","d":"A Plot suppressing media."},{"img":"images/card_130.jpg","n":"Center for Disease Control","t":"Place","f":"U","d":"A medical-authority Place card, relevant to epidemic plots."},{"img":"images/card_334.jpg","n":"CFL-AIO","t":"Group","f":"R","d":"A labor-union Group."},{"img":"images/card_294.jpg","n":"Chain Letter","t":"Plot","f":"","d":""},{"img":"images/card_308.jpg","n":"Christdemokraten","t":"Group","f":"","d":""},{"img":"images/card_222.jpg","n":"Church of Elvis","t":"Group","f":"U","d":"A weird fanatic Group."},{"img":"images/card_089.jpg","n":"Church of Middle America","t":"Group","f":"","d":""},{"img":"images/card_221.jpg","n":"Citizenship Award","t":"Plot","f":"C","d":"A reputation Plot."},{"img":"images/card_254.jpg","n":"Clipper Chip","t":"Resource","f":"C","d":"A 1990s surveillance-tech Resource."},{"img":"images/card_140.jpg","n":"Clone","t":"Plot","f":"U","d":"A Plot duplicating a Personality."},{"img":"images/card_078.jpg","n":"Combined Disasters","t":"Plot","f":"U","d":"A Plot that lets multiple Disasters strike together for amplified destruction."},{"img":"images/card_293.jpg","n":"Comet Hail-Bob","t":"Plot","f":"","d":""},{"img":"images/card_346.jpg","n":"Comic Books","t":"Group","f":"U","d":"A media Group."},{"img":"images/card_170.jpg","n":"Commitment","t":"Plot","f":"U","d":"A Plot locking in resources."},{"img":"images/card_310.jpg","n":"Computer Virus","t":"Plot","f":"U","d":"A Plot that attacks computer-based and Network-aligned groups."},{"img":"images/card_385.jpg","n":"Congressional Wives","t":"Group","f":"U","d":"A political-influence Group."},{"img":"images/card_176.jpg","n":"CONspiracy","t":"Group","f":"","d":""},{"img":"images/card_384.jpg","n":"Conspiracy Theorists","t":"Group","f":"C","d":"A fanatic Group obsessed with hidden truths."},{"img":"images/card_246.jpg","n":"Count Dracula","t":"Personality","f":"R","d":"A supernatural Personality card."},{"img":"images/card_217.jpg","n":"Counter-Revolution","t":"Plot","f":"R","d":"A Plot reversing an uprising."},{"img":"images/card_074.jpg","n":"Counterspell","t":"Plot","f":"U","d":"A Plot canceling magic."},{"img":"images/card_025.jpg","n":"Crystal Skull","t":"Resource","f":"R","d":"A mystical Resource artifact."},{"img":"images/card_162.jpg","n":"Currency Speculation","t":"Plot","f":"C","d":"A financial Plot manipulating money markets for gain."},{"img":"images/card_125.jpg","n":"Cyborg Soldiers","t":"Resource","f":"R","d":"A military Resource of enhanced troops."},{"img":"images/card_199.jpg","n":"Deasil Engine","t":"Plot","f":"R","d":"A clockwise-magic Plot, Discordian flavor."},{"img":"images/card_154.jpg","n":"Death Mask","t":"Resource","f":"U","d":"A magical Resource."},{"img":"images/card_155.jpg","n":"Deep Agent","t":"Plot","f":"C","d":"A deep-cover-agent Plot."},{"img":"images/card_128.jpg","n":"Democrats","t":"Group","f":"U","d":"A major political-party Group."},{"img":"images/card_343.jpg","n":"Dentists","t":"Group","f":"C","d":"A professional Group, played for absurdity."},{"img":"images/card_132.jpg","n":"Der große Magier","t":"Personality","f":"","d":""},{"img":"images/card_141.jpg","n":"Dictatorship","t":"Plot","f":"C","d":"A power-consolidation Plot."},{"img":"images/card_352.jpg","n":"Dinosaur Park","t":"Place","f":"U","d":"A theme-park Place card spoofing Jurassic Park."},{"img":"images/card_015.jpg","n":"Dittoheads","t":"Group","f":"","d":""},{"img":"images/card_236.jpg","n":"Dollars for Decency","t":"Plot","f":"U","d":"A moralistic-funding Plot."},{"img":"images/card_312.jpg","n":"Don't Touch That Dial","t":"Plot","f":"","d":""},{"img":"images/card_111.jpg","n":"Drug Companies","t":"Group","f":"","d":""},{"img":"images/card_359.jpg","n":"Druids","t":"Group","f":"C","d":"A pagan magical Group."},{"img":"images/card_129.jpg","n":"Early Warning","t":"Plot","f":"C","d":"A defensive Plot against attacks."},{"img":"images/card_184.jpg","n":"Earth Magic","t":"Plot","f":"C","d":"A magical Plot."},{"img":"images/card_118.jpg","n":"Earthquake","t":"Disaster","f":"C","d":"A natural Disaster striking a Place, especially devastating to those near fault lines like California."},{"img":"images/card_326.jpg","n":"Earthquake Projector","t":"Resource","f":"C","d":"A weather/disaster-weapon Resource."},{"img":"images/card_342.jpg","n":"Eco-Guerrillas","t":"Group","f":"C","d":"A militant environmental Group."},{"img":"images/card_347.jpg","n":"EFF","t":"Group","f":"R","d":"The Electronic Frontier Foundation — a digital-rights Group."},{"img":"images/card_383.jpg","n":"Elders of Zion","t":"Group","f":"R","d":"A reference to an antisemitic conspiracy hoax, included satirically."},{"img":"images/card_205.jpg","n":"Eliza","t":"Resource","f":"U","d":"An AI-chatbot Resource, an early-tech in-joke."},{"img":"images/card_238.jpg","n":"Elvis","t":"Personality","f":"R","d":"A Personality card — the King, rumored never to have died."},{"img":"images/card_103.jpg","n":"Emergency Powers","t":"Plot","f":"C","d":"A Plot granting sweeping authority during a crisis."},{"img":"images/card_242.jpg","n":"Empty Vee","t":"Group","f":"C","d":"A parody of MTV — a media Group."},{"img":"images/card_327.jpg","n":"England","t":"Place","f":"C","d":"A national Place card."},{"img":"images/card_061.jpg","n":"Epidemic","t":"Disaster","f":"C","d":"A Disaster attack to Destroy any Place, Power 14. Not an instant attack; if it succeeds the target is Devastated rather than destroyed. The 'Quarantine' card widely shared online during COVID-19."},{"img":"images/card_292.jpg","n":"Exposed!","t":"Plot","f":"C","d":"A Plot revealing a hidden card."},{"img":"images/card_241.jpg","n":"Faction Fight","t":"Plot","f":"R","d":"An infighting Plot."},{"img":"images/card_259.jpg","n":"Fast Food Chains","t":"Group","f":"C","d":"A corporate Group."},{"img":"images/card_164.jpg","n":"Federal Reserve","t":"Group","f":"U","d":"The U.S. central bank — a money-power Group."},{"img":"images/card_190.jpg","n":"Feminists","t":"Group","f":"U","d":"An activist Group."},{"img":"images/card_325.jpg","n":"Fiendish Fluoridators","t":"Group","f":"C","d":"A parody of fluoride conspiracy theories."},{"img":"images/card_039.jpg","n":"Flesh-Eating Bacteria","t":"Disaster","f":"","d":""},{"img":"images/card_083.jpg","n":"Flower Power","t":"Plot","f":"U","d":"A peace-movement Plot."},{"img":"images/card_311.jpg","n":"Fnord Motor Company","t":"Group","f":"C","d":"A corporate Group built on the Discordian 'Fnord' in-joke."},{"img":"images/card_296.jpg","n":"Fnord!","t":"Plot","f":"C","d":"A Discordian Plot built on the word 'Fnord'."},{"img":"images/card_086.jpg","n":"Foiled!","t":"Plot","f":"U","d":"A Plot canceling an opponent's action."},{"img":"images/card_067.jpg","n":"Foreign Aid","t":"Card","f":"","d":""},{"img":"images/card_243.jpg","n":"Forgery","t":"Plot","f":"U","d":"A document-faking Plot."},{"img":"images/card_336.jpg","n":"France","t":"Place","f":"C","d":"A national Place card."},{"img":"images/card_150.jpg","n":"Frankfurt","t":"Place","f":"","d":""},{"img":"images/card_179.jpg","n":"Frankfurter Börse","t":"Place","f":"","d":""},{"img":"images/card_249.jpg","n":"Fraternal Orders","t":"Group","f":"C","d":"A secret-society Group."},{"img":"images/card_136.jpg","n":"Freaking The Mundanes","t":"Plot","f":"U","d":"A chaos Plot disturbing normal society."},{"img":"images/card_114.jpg","n":"Full Moon","t":"Plot","f":"U","d":"A Plot boosting supernatural groups."},{"img":"images/card_218.jpg","n":"Fundie Money","t":"Plot","f":"C","d":"A religious-funding Plot."},{"img":"images/card_097.jpg","n":"Fußballprofis","t":"Group","f":"","d":""},{"img":"images/card_159.jpg","n":"Gang War","t":"Plot","f":"U","d":"A violence Plot between criminal groups."},{"img":"images/card_046.jpg","n":"Genschman","t":"Personality","f":"","d":""},{"img":"images/card_225.jpg","n":"Germany","t":"Place","f":"R","d":"A national Place card."},{"img":"images/card_149.jpg","n":"Giant Kudzu","t":"Disaster","f":"U","d":"Out-of-control vegetation engulfs a Place. A slow, creeping Disaster played for dark comedy."},{"img":"images/card_355.jpg","n":"Girlie Magazines","t":"Group","f":"C","d":"A media Group."},{"img":"images/card_009.jpg","n":"Gnomes of Zurich","t":"Illuminati","f":"I","d":"The secret bankers. Money-focused Illuminati who manipulate the world through wealth and financial groups."},{"img":"images/card_147.jpg","n":"Go Fish!","t":"Plot","f":"","d":""},{"img":"images/card_197.jpg","n":"Go, Lemmings, Go!","t":"Plot","f":"","d":""},{"img":"images/card_264.jpg","n":"Goal: Blinded by Science","t":"Plot","f":"","d":""},{"img":"images/card_185.jpg","n":"Goal: Cast Out False Prophets!","t":"Plot","f":"","d":""},{"img":"images/card_220.jpg","n":"Goal: Criminal Overlords","t":"Plot","f":"U","d":"A victory Goal achieved by dominating criminal groups."},{"img":"images/card_104.jpg","n":"Goal: Kill For Peace!","t":"Plot","f":"R","d":"A Goal won through controlling peaceful and violent groups alike."},{"img":"images/card_146.jpg","n":"Goal: Let Them Eat Cake!","t":"Plot","f":"U","d":"A Goal favoring wealthy and corporate domination."},{"img":"images/card_135.jpg","n":"Goal: Population Reduction","t":"Plot","f":"","d":""},{"img":"images/card_115.jpg","n":"Goal: Power For Its Own Sake","t":"Plot","f":"R","d":"A Goal of raw, accumulated power."},{"img":"images/card_168.jpg","n":"Goal: Power To The People","t":"Plot","f":"U","d":"A populist Goal won through grassroots groups."},{"img":"images/card_126.jpg","n":"Goal: The Hand of Madness","t":"Plot","f":"C","d":"A chaos Goal tied to weird and fanatic groups."},{"img":"images/card_228.jpg","n":"Goal: Up Against The Wall!","t":"Plot","f":"R","d":"A revolutionary Goal."},{"img":"images/card_048.jpg","n":"Goldfish Fanciers","t":"Group","f":"R","d":"An absurd hobbyist Group."},{"img":"images/card_160.jpg","n":"Good Polls","t":"Plot","f":"C","d":"A reputation-boosting Plot."},{"img":"images/card_361.jpg","n":"Gordo Remora","t":"Personality","f":"C","d":"A fictional Personality card."},{"img":"images/card_153.jpg","n":"Gremlins","t":"Plot","f":"R","d":"A Plot causing mechanical mischief."},{"img":"images/card_210.jpg","n":"Gun Lobby","t":"Group","f":"C","d":"A political-influence Group."},{"img":"images/card_270.jpg","n":"Hackers","t":"Group","f":"U","d":"A computer-underground Group."},{"img":"images/card_110.jpg","n":"Hallucinations","t":"Resource","f":"C","d":"A Resource clouding perceptions."},{"img":"images/card_269.jpg","n":"Harmonica Virgins","t":"Plot","f":"C","d":"A bizarre flavor Plot."},{"img":"images/card_060.jpg","n":"Hat Trick","t":"Plot","f":"C","d":"A triple-success Plot."},{"img":"images/card_351.jpg","n":"Hawaii","t":"Place","f":"C","d":"A U.S. Place card, vulnerable to coastal disasters."},{"img":"images/card_070.jpg","n":"Head in a Jar","t":"Plot","f":"U","d":"A Plot preserving a Personality's mind."},{"img":"images/card_102.jpg","n":"Helmut Kohl","t":"Personality","f":"","d":""},{"img":"images/card_280.jpg","n":"Hidden City","t":"Resource","f":"U","d":"A secret-location Resource."},{"img":"images/card_084.jpg","n":"Hidden Influence","t":"Plot","f":"R","d":"A secret-control Plot."},{"img":"images/card_381.jpg","n":"Hillary Clinton","t":"Personality","f":"C","d":"A Personality card with strong political influence."},{"img":"images/card_167.jpg","n":"Hit and Run","t":"Assassination","f":"C","d":"A staged accident used to assassinate a target Personality."},{"img":"images/card_303.jpg","n":"Hollywood","t":"Place","f":"U","d":"A media-power Place card."},{"img":"images/card_105.jpg","n":"I Lied","t":"Plot","f":"U","d":"A Plot reversing a promise."},{"img":"images/card_198.jpg","n":"I.R.S.","t":"Group","f":"U","d":"The tax authority — a feared government Group."},{"img":"images/card_365.jpg","n":"I.R.S.","t":"Group","f":"U","d":"The tax authority — a feared government Group."},{"img":"images/card_080.jpg","n":"Illuminati University","t":"Place","f":"","d":""},{"img":"images/card_148.jpg","n":"Immortality Serum","t":"Resource","f":"R","d":"A Resource granting eternal life to a Personality."},{"img":"images/card_038.jpg","n":"Infobahn","t":"Plot","f":"C","d":"An information-superhighway Plot (1990s flavor)."},{"img":"images/card_363.jpg","n":"Intellectuals","t":"Group","f":"C","d":"An academic Group."},{"img":"images/card_224.jpg","n":"Interference","t":"Plot","f":"C","d":"A disruption Plot."},{"img":"images/card_316.jpg","n":"International Weather Organization","t":"Group","f":"U","d":"A weather-control Group."},{"img":"images/card_058.jpg","n":"Isolationism","t":"Plot","f":"","d":""},{"img":"images/card_041.jpg","n":"Israel","t":"Place","f":"R","d":"A national Place card."},{"img":"images/card_079.jpg","n":"Israel","t":"Place","f":"R","d":"A national Place card."},{"img":"images/card_314.jpg","n":"Israel","t":"Place","f":"R","d":"A national Place card."},{"img":"images/card_364.jpg","n":"Italy","t":"Place","f":"R","d":"A national Place card."},{"img":"images/card_275.jpg","n":"Jake Day","t":"Plot","f":"C","d":"An SJGames in-joke Plot."},{"img":"images/card_263.jpg","n":"Japan","t":"Place","f":"C","d":"A national Place card with economic power."},{"img":"images/card_371.jpg","n":"Jimmy Hoffa","t":"Personality","f":"R","d":"A Personality card of the vanished union boss."},{"img":"images/card_372.jpg","n":"Joggers","t":"Group","f":"C","d":"An absurd everyday Group."},{"img":"images/card_281.jpg","n":"Junk Mail","t":"Group","f":"U","d":"A nuisance media Group."},{"img":"images/card_088.jpg","n":"Ketchup Is A Vegetable","t":"Plot","f":"C","d":"A satirical-policy Plot."},{"img":"images/card_244.jpg","n":"Kinder and Gentler","t":"Plot","f":"C","d":"A reputation Plot."},{"img":"images/card_192.jpg","n":"Kredithaie","t":"Group","f":"","d":""},{"img":"images/card_187.jpg","n":"L-4 Society","t":"Card","f":"","d":""},{"img":"images/card_298.jpg","n":"L-4 Society","t":"Card","f":"","d":""},{"img":"images/card_338.jpg","n":"Las Vegas","t":"Place","f":"C","d":"A Place card tied to gambling and crime."},{"img":"images/card_201.jpg","n":"Let's Get Organized","t":"Plot","f":"C","d":"A coordination Plot."},{"img":"images/card_234.jpg","n":"Libertarians","t":"Group","f":"R","d":"A political Group."},{"img":"images/card_196.jpg","n":"Liquor Companies","t":"Group","f":"R","d":"A corporate Group."},{"img":"images/card_288.jpg","n":"Loan Sharks","t":"Group","f":"C","d":"A criminal money Group."},{"img":"images/card_173.jpg","n":"Local Police Departments","t":"Group","f":"U","d":"A law-enforcement Group."},{"img":"images/card_260.jpg","n":"Loch Ness Monster","t":"Resource","f":"C","d":"A cryptid Resource."},{"img":"images/card_284.jpg","n":"Logic Bomb","t":"Plot","f":"R","d":"A computer-attack Plot."},{"img":"images/card_053.jpg","n":"Macht des Geldes","t":"Plot","f":"","d":""},{"img":"images/card_304.jpg","n":"Madison Avenue","t":"Group","f":"C","d":"An advertising Group."},{"img":"images/card_226.jpg","n":"Mallorca","t":"Place","f":"","d":""},{"img":"images/card_119.jpg","n":"Manta-Fahrer","t":"Group","f":"","d":""},{"img":"images/card_265.jpg","n":"Manuel Noriega","t":"Personality","f":"U","d":"A Personality card of the Panamanian strongman."},{"img":"images/card_057.jpg","n":"March On Washington","t":"Plot","f":"C","d":"A mass-protest Plot."},{"img":"images/card_171.jpg","n":"Margaret Thatcher","t":"Personality","f":"U","d":"A Personality card of the British PM."},{"img":"images/card_065.jpg","n":"Market Manipulation","t":"Plot","f":"U","d":"A Plot rigging markets in the conspirator's favor."},{"img":"images/card_034.jpg","n":"Mass Murder","t":"Plot","f":"R","d":"A violent attack Plot."},{"img":"images/card_091.jpg","n":"Media Blitz","t":"Plot","f":"C","d":"A media-saturation Plot."},{"img":"images/card_229.jpg","n":"Media Connections","t":"Plot","f":"R","d":"A media-power Plot."},{"img":"images/card_266.jpg","n":"Media Sensation","t":"Personality","f":"C","d":"A generic celebrity Personality usable for media influence."},{"img":"images/card_122.jpg","n":"Mercenaries","t":"Resource","f":"C","d":"A hired-muscle Resource for attacks."},{"img":"images/card_014.jpg","n":"Messiah","t":"Plot","f":"R","d":"A savior-figure Plot."},{"img":"images/card_095.jpg","n":"Meteor Strike","t":"Disaster","f":"U","d":"An impact from space devastates a Place. A high-power Disaster attack."},{"img":"images/card_345.jpg","n":"MI-5","t":"Group","f":"U","d":"A British intelligence Group."},{"img":"images/card_193.jpg","n":"Midas Mill","t":"Resource","f":"C","d":"A money-generating Resource."},{"img":"images/card_161.jpg","n":"Militia","t":"Group","f":"","d":""},{"img":"images/card_165.jpg","n":"Miracle Diet Plan","t":"Plot","f":"C","d":"A scam Plot."},{"img":"images/card_301.jpg","n":"Miraculous Manifestation","t":"Plot","f":"","d":""},{"img":"images/card_131.jpg","n":"Monopoly","t":"Plot","f":"C","d":"A market-domination Plot."},{"img":"images/card_235.jpg","n":"Moonbase","t":"Place","f":"C","d":"A futuristic off-world Place card."},{"img":"images/card_066.jpg","n":"Mothers' March","t":"Plot","f":"C","d":"A protest Plot."},{"img":"images/card_227.jpg","n":"Multinational Oil Companies","t":"Card","f":"","d":""},{"img":"images/card_068.jpg","n":"Murphy's Law","t":"Plot","f":"U","d":"A Plot making everything go wrong."},{"img":"images/card_188.jpg","n":"Mutual Betrayal","t":"Plot","f":"C","d":"A double-betrayal Plot."},{"img":"images/card_272.jpg","n":"N.S.A.","t":"Group","f":"R","d":"The signals-intelligence agency — a surveillance Group."},{"img":"images/card_302.jpg","n":"NASA","t":"Group","f":"U","d":"The space agency — a science Group."},{"img":"images/card_099.jpg","n":"Nationalization","t":"Plot","f":"C","d":"A government-seizure Plot."},{"img":"images/card_047.jpg","n":"NATO","t":"Group","f":"R","d":"A military-alliance Group."},{"img":"images/card_391.jpg","n":"Nephews of God","t":"Group","f":"C","d":"A parody religious Group."},{"img":"images/card_215.jpg","n":"Never Surrender","t":"Plot","f":"C","d":"A defensive-resolve Plot."},{"img":"images/card_151.jpg","n":"New Blood","t":"Plot","f":"C","d":"A recruitment Plot."},{"img":"images/card_051.jpg","n":"New Federal Budget","t":"Plot","f":"U","d":"A government-money Plot."},{"img":"images/card_305.jpg","n":"New York","t":"Place","f":"U","d":"A major Place card and financial hub."},{"img":"images/card_090.jpg","n":"Nice Idea. It's Mine Now.","t":"Plot","f":"R","d":"A Plot stealing an opponent's plan."},{"img":"images/card_277.jpg","n":"Ninjas","t":"Group","f":"C","d":"A stealth-violence Group."},{"img":"images/card_085.jpg","n":"No Beer!","t":"Disaster","f":"","d":""},{"img":"images/card_258.jpg","n":"Nobel Peace Prize","t":"Plot","f":"C","d":"A prestige Plot."},{"img":"images/card_157.jpg","n":"Nuclear Accident","t":"Disaster","f":"C","d":"A meltdown Disaster, brutal against Nuclear Power Companies and nearby Places."},{"img":"images/card_072.jpg","n":"Nuclear Capability","t":"Resource","f":"","d":""},{"img":"images/card_318.jpg","n":"Nuclear Power Companies","t":"Group","f":"C","d":"An energy Group vulnerable to Nuclear Accident."},{"img":"images/card_063.jpg","n":"NWO: A Thousand Points of Light","t":"Plot","f":"U","d":"A blue New World Order card altering global rules in favor of cooperation/charity themes."},{"img":"images/card_278.jpg","n":"NWO: Antitrust Legislation","t":"Plot","f":"","d":""},{"img":"images/card_082.jpg","n":"NWO: Bigger Business","t":"Plot","f":"U","d":"A yellow NWO card favoring corporate power worldwide."},{"img":"images/card_247.jpg","n":"NWO: Chicken In Every Pot","t":"Plot","f":"C","d":"A blue NWO card themed on populist prosperity."},{"img":"images/card_313.jpg","n":"NWO: Don't Forget To Smash The State","t":"Plot","f":"C","d":"A yellow NWO card favoring anti-government and anarchist themes."},{"img":"images/card_031.jpg","n":"NWO: End of the World","t":"Plot","f":"","d":""},{"img":"images/card_052.jpg","n":"NWO: Energy Crisis","t":"Plot","f":"R","d":"A blue NWO card centered on resource scarcity."},{"img":"images/card_073.jpg","n":"NWO: Fear and Loathing","t":"Plot","f":"U","d":"A blue NWO card spreading paranoia and dread worldwide."},{"img":"images/card_069.jpg","n":"NWO: Gun Control","t":"Plot","f":"U","d":"A red NWO card restricting weapons, affecting violent groups."},{"img":"images/card_028.jpg","n":"NWO: Law and Order","t":"Plot","f":"U","d":"A yellow NWO card empowering police and authority."},{"img":"images/card_027.jpg","n":"NWO: Political Correctness","t":"Plot","f":"U","d":"A red NWO card reshaping social discourse."},{"img":"images/card_251.jpg","n":"NWO: Solidarity","t":"Plot","f":"C","d":"A red NWO card empowering labor and collective groups."},{"img":"images/card_253.jpg","n":"NWO: Tax Reform","t":"Plot","f":"R","d":"A red NWO card altering financial dynamics."},{"img":"images/card_273.jpg","n":"NWO: World War 3","t":"Plot","f":"R","d":"A yellow NWO card unleashing global conflict, boosting violent groups."},{"img":"images/card_191.jpg","n":"Offshore Banks","t":"Group","f":"U","d":"A money-hiding Group."},{"img":"images/card_356.jpg","n":"Oil Spill","t":"Disaster","f":"","d":""},{"img":"images/card_282.jpg","n":"OPEC","t":"Group","f":"C","d":"An oil-cartel Group with money power."},{"img":"images/card_203.jpg","n":"Orbit One","t":"Place","f":"U","d":"An orbital station Place card."},{"img":"images/card_064.jpg","n":"Orbital Mind Control Lasers","t":"Resource","f":"C","d":"An iconic Resource granting mass mind-control power. A fan-favorite card."},{"img":"images/card_374.jpg","n":"Paranoids","t":"Group","f":"C","d":"A fanatic Group."},{"img":"images/card_071.jpg","n":"Pentagon","t":"Place","f":"C","d":"A U.S. military Place card. The art (an explosion) is the second card linked to 9/11 conspiracy claims; in reality a normal government Place card."},{"img":"images/card_075.jpg","n":"Pentagon","t":"Place","f":"C","d":"A U.S. military Place card. The art (an explosion) is the second card linked to 9/11 conspiracy claims; in reality a normal government Place card."},{"img":"images/card_169.jpg","n":"Perpetual Motion Machine","t":"Resource","f":"R","d":"An impossible-tech Resource."},{"img":"images/card_328.jpg","n":"Phone Company","t":"Group","f":"U","d":"A communications Group."},{"img":"images/card_376.jpg","n":"Phone Phreaks","t":"Group","f":"C","d":"A phone-hacking Group."},{"img":"images/card_098.jpg","n":"Poison","t":"Assassination","f":"C","d":"A quiet Assassination method against a Personality."},{"img":"images/card_379.jpg","n":"Pollsters","t":"Group","f":"R","d":"An opinion-measuring Group."},{"img":"images/card_332.jpg","n":"Post Office","t":"Group","f":"C","d":"A government Group, satirized for bureaucracy."},{"img":"images/card_050.jpg","n":"Power Corrupts","t":"Plot","f":"C","d":"A corruption Plot."},{"img":"images/card_213.jpg","n":"Power Grab","t":"Plot","f":"C","d":"A power-seizure Plot."},{"img":"images/card_290.jpg","n":"Prince Charles","t":"Personality","f":"U","d":"A Personality card of the British royal."},{"img":"images/card_320.jpg","n":"Princess Di","t":"Personality","f":"U","d":"A Personality card of Princess Diana."},{"img":"images/card_209.jpg","n":"Principia Discordia","t":"Resource","f":"C","d":"The Discordian holy text Resource."},{"img":"images/card_013.jpg","n":"Privatization","t":"Plot","f":"C","d":"A sell-off Plot."},{"img":"images/card_087.jpg","n":"Privileged Attack","t":"Plot","f":"C","d":"A bonus-attack Plot."},{"img":"images/card_291.jpg","n":"Professional Sports","t":"Group","f":"U","d":"An entertainment Group."},{"img":"images/card_081.jpg","n":"Pulitzer Prize","t":"Plot","f":"C","d":"A media-prestige Plot."},{"img":"images/card_337.jpg","n":"Punk Rockers","t":"Group","f":"C","d":"A counterculture Group."},{"img":"images/card_054.jpg","n":"Pyramid Marketing Schemes","t":"Group","f":"S","d":"A special money-scheme Group."},{"img":"images/card_134.jpg","n":"Rain of Frogs","t":"Disaster","f":"U","d":"A biblical-style Disaster, absurd and apocalyptic at once."},{"img":"images/card_206.jpg","n":"Read My Lips","t":"Plot","f":"C","d":"A broken-promise Plot (Bush-era reference)."},{"img":"images/card_319.jpg","n":"Recording Industry","t":"Group","f":"C","d":"A media Group."},{"img":"images/card_354.jpg","n":"Red Cross","t":"Group","f":"R","d":"A humanitarian Group."},{"img":"images/card_144.jpg","n":"Reload!","t":"Plot","f":"U","d":"A Plot drawing extra plot cards."},{"img":"images/card_106.jpg","n":"Reorganization","t":"Plot","f":"C","d":"A restructuring Plot."},{"img":"images/card_315.jpg","n":"Republicans","t":"Group","f":"U","d":"A major political-party Group."},{"img":"images/card_121.jpg","n":"Resistance Is Useless!","t":"Plot","f":"R","d":"A Plot preventing defense."},{"img":"images/card_076.jpg","n":"Revolution!","t":"Plot","f":"U","d":"An uprising Plot."},{"img":"images/card_117.jpg","n":"Rewriting History","t":"Plot","f":"R","d":"A Plot altering past events."},{"img":"images/card_322.jpg","n":"Robot Sea Monsters","t":"Group","f":"U","d":"An absurd weird Group."},{"img":"images/card_233.jpg","n":"Rogue Boomer","t":"Resource","f":"C","d":"A rogue nuclear submarine Resource."},{"img":"images/card_219.jpg","n":"Ronald Reagan","t":"Personality","f":"C","d":"A Personality card of the former U.S. President."},{"img":"images/card_189.jpg","n":"Rosicrucians","t":"Group","f":"C","d":"A mystical secret-society Group."},{"img":"images/card_357.jpg","n":"S.M.O.F.","t":"Group","f":"R","d":"Secret Masters Of Fandom — an sci-fi-fandom in-joke Group."},{"img":"images/card_393.jpg","n":"S.M.O.F.","t":"Group","f":"R","d":"Secret Masters Of Fandom — an sci-fi-fandom in-joke Group."},{"img":"images/card_255.jpg","n":"Sabotage","t":"Plot","f":"R","d":"A disruption Plot."},{"img":"images/card_307.jpg","n":"Saddam Hussein","t":"Personality","f":"C","d":"A Personality card of the Iraqi dictator, a violent power piece."},{"img":"images/card_230.jpg","n":"Saturday Morning Cartoons","t":"Group","f":"U","d":"A media Group."},{"img":"images/card_306.jpg","n":"Save the Whales","t":"Plot","f":"C","d":"An environmental Plot."},{"img":"images/card_156.jpg","n":"Savings & Loan Scam","t":"Plot","f":"U","d":"A financial-fraud Plot."},{"img":"images/card_373.jpg","n":"Savings and Loans","t":"Group","f":"R","d":"A financial Group tied to 1980s scandals."},{"img":"images/card_172.jpg","n":"Scandal","t":"Plot","f":"R","d":"A reputation-attack Plot."},{"img":"images/card_055.jpg","n":"School Prayer","t":"Card","f":"","d":""},{"img":"images/card_350.jpg","n":"Science Fiction Fans","t":"Group","f":"C","d":"A fandom Group."},{"img":"images/card_043.jpg","n":"Secret Master","t":"Plot","f":"","d":""},{"img":"images/card_360.jpg","n":"Secret Service","t":"Group","f":"R","d":"A government protection Group."},{"img":"images/card_093.jpg","n":"Secrets Man Was Not Meant To Know","t":"Plot","f":"U","d":"A forbidden-knowledge Plot."},{"img":"images/card_026.jpg","n":"Secular Humanists","t":"Group","f":"U","d":"A belief-based Group."},{"img":"images/card_108.jpg","n":"Seize The Time!","t":"Plot","f":"U","d":"An opportunistic Plot."},{"img":"images/card_285.jpg","n":"Self-Esteem","t":"Plot","f":"C","d":"A morale Plot."},{"img":"images/card_286.jpg","n":"Self-Esteem","t":"Plot","f":"C","d":"A morale Plot."},{"img":"images/card_299.jpg","n":"Semiconscious Liberation Army","t":"Group","f":"C","d":"A parody radical Group."},{"img":"images/card_001.jpg","n":"Servants of Cthulhu","t":"Illuminati","f":"I","d":"Cultists working to destroy the world. They gain power from destroying groups rather than controlling them."},{"img":"images/card_008.jpg","n":"Shangri-La","t":"Illuminati","f":"I","d":"A serene, peace-oriented Illuminati faction that protects groups and resists violence."},{"img":"images/card_056.jpg","n":"Showmaster","t":"Personality","f":"","d":""},{"img":"images/card_382.jpg","n":"Shroud of Turin","t":"Resource","f":"R","d":"A religious Resource relic."},{"img":"images/card_257.jpg","n":"Silicon Valley","t":"Place","f":"U","d":"A technology Place card."},{"img":"images/card_276.jpg","n":"Slush Fund","t":"Plot","f":"C","d":"A hidden-money Plot."},{"img":"images/card_096.jpg","n":"Sniper","t":"Assassination","f":"U","d":"A long-range Assassination plot against a chosen Personality."},{"img":"images/card_174.jpg","n":"Soulburner","t":"Resource","f":"R","d":"A dark magical Resource weapon."},{"img":"images/card_181.jpg","n":"Sozialdemokraten","t":"Group","f":"","d":""},{"img":"images/card_214.jpg","n":"Spasm of Violence","t":"Plot","f":"R","d":"A sudden-violence Plot."},{"img":"images/card_035.jpg","n":"Spear of Longinus","t":"Resource","f":"C","d":"A powerful religious Resource weapon."},{"img":"images/card_143.jpg","n":"Spontaneous Combustion","t":"Assassination","f":"","d":""},{"img":"images/card_022.jpg","n":"State Lotteries","t":"Group","f":"","d":""},{"img":"images/card_300.jpg","n":"Stealing The Plans","t":"Plot","f":"C","d":"An espionage Plot."},{"img":"images/card_212.jpg","n":"Stock Split","t":"Plot","f":"C","d":"A financial Plot."},{"img":"images/card_240.jpg","n":"Straighten Up","t":"Plot","f":"C","d":"A reform Plot."},{"img":"images/card_107.jpg","n":"Strange Bedfellows","t":"Plot","f":"","d":""},{"img":"images/card_370.jpg","n":"Subliminals","t":"Group","f":"R","d":"A mind-influence Group."},{"img":"images/card_059.jpg","n":"Sucked Dry and Cast Aside!","t":"Plot","f":"U","d":"A resource-draining Plot."},{"img":"images/card_030.jpg","n":"Suicide Squad","t":"Resource","f":"U","d":"An expendable-agents Resource."},{"img":"images/card_180.jpg","n":"Supreme Court","t":"Group","f":"R","d":"A judicial-power Group."},{"img":"images/card_378.jpg","n":"Survivalists","t":"Group","f":"C","d":"A prepper Group."},{"img":"images/card_392.jpg","n":"Sweeping Reforms","t":"Plot","f":"U","d":"A reform Plot."},{"img":"images/card_231.jpg","n":"Swiss Bank Account","t":"Plot","f":"C","d":"A hidden-money Plot."},{"img":"images/card_042.jpg","n":"Talkmaster","t":"Personality","f":"","d":""},{"img":"images/card_040.jpg","n":"Tape Runs Out","t":"Plot","f":"","d":""},{"img":"images/card_175.jpg","n":"Tax Breaks","t":"Plot","f":"U","d":"A financial-incentive Plot."},{"img":"images/card_182.jpg","n":"Teflon Coating","t":"Plot","f":"","d":""},{"img":"images/card_367.jpg","n":"Telephone Psychics","t":"Group","f":"C","d":"A scam-service Group."},{"img":"images/card_033.jpg","n":"Templars","t":"Group","f":"C","d":"A secret-society Group."},{"img":"images/card_158.jpg","n":"Tennis-Star","t":"Personality","f":"","d":""},{"img":"images/card_036.jpg","n":"Terrorist Nuke","t":"Plot","f":"C","d":"A plot depicting a nuclear terrorist attack. One of the two cards most often linked to 9/11 conspiracy claims (its art shows an explosion in a tall building). In reality a 1990s terrorism-themed Plot card."},{"img":"images/card_037.jpg","n":"Terrorist Nuke","t":"Plot","f":"C","d":"A plot depicting a nuclear terrorist attack. One of the two cards most often linked to 9/11 conspiracy claims (its art shows an explosion in a tall building). In reality a 1990s terrorism-themed Plot card."},{"img":"images/card_358.jpg","n":"The Big Prawn","t":"Resource","f":"","d":""},{"img":"images/card_289.jpg","n":"The Big Score","t":"Plot","f":"C","d":"A money-gain Plot."},{"img":"images/card_369.jpg","n":"The Bronze Head","t":"Resource","f":"C","d":"A mystical oracle Resource."},{"img":"images/card_003.jpg","n":"The Discordian Society","t":"Card","f":"","d":""},{"img":"images/card_279.jpg","n":"The Frog God","t":"Resource","f":"C","d":"A Discordian Resource."},{"img":"images/card_183.jpg","n":"The Great Pyramid","t":"Place","f":"S","d":"A special, ancient Place card with mystical power."},{"img":"images/card_250.jpg","n":"The Holy Grail","t":"Resource","f":"R","d":"A sacred Resource artifact."},{"img":"images/card_163.jpg","n":"The Internet Worm","t":"Plot","f":"U","d":"A self-replicating program Plot disrupting computerized groups."},{"img":"images/card_100.jpg","n":"The Irish Flu","t":"Plot","f":"","d":""},{"img":"images/card_116.jpg","n":"The Library at Alexandria","t":"Resource","f":"U","d":"A knowledge Resource."},{"img":"images/card_177.jpg","n":"The Meek Shall Inherit","t":"Plot","f":"","d":""},{"img":"images/card_006.jpg","n":"The Network","t":"Illuminati","f":"I","d":"A computer-and-communications conspiracy controlling the flow of information across the globe."},{"img":"images/card_297.jpg","n":"The Oregon Crud","t":"Disaster","f":"R","d":"A bizarre, mysterious plague-like Disaster with Discordian flavor."},{"img":"images/card_223.jpg","n":"The Second Bullet","t":"Plot","f":"C","d":"A JFK-conspiracy-flavored Plot."},{"img":"images/card_094.jpg","n":"The Thule Group","t":"Group","f":"","d":""},{"img":"images/card_204.jpg","n":"The Weird Turn Pro","t":"Plot","f":"C","d":"A Hunter S. Thompson-flavored chaos Plot."},{"img":"images/card_232.jpg","n":"Tidal Wave","t":"Disaster","f":"C","d":"A great wave Disaster that swamps coastal Places."},{"img":"images/card_207.jpg","n":"Time Warp","t":"Plot","f":"R","d":"A reality-altering Plot."},{"img":"images/card_262.jpg","n":"Tobacco Companies","t":"Group","f":"C","d":"A corporate Group."},{"img":"images/card_268.jpg","n":"Trading Card Games","t":"Group","f":"S","d":"A self-referential special Group about CCGs."},{"img":"images/card_340.jpg","n":"Trekkies","t":"Group","f":"C","d":"A Star Trek fandom Group."},{"img":"images/card_375.jpg","n":"TV Preachers","t":"Group","f":"C","d":"A televangelist Group."},{"img":"images/card_005.jpg","n":"UFOs","t":"Illuminati","f":"I","d":"Extraterrestrial conspirators operating from the shadows, strong with science and weird groups."},{"img":"images/card_321.jpg","n":"Underground Newspapers","t":"Group","f":"R","d":"An alt-media Group."},{"img":"images/card_348.jpg","n":"United Nations","t":"Group","f":"C","d":"A global-governance Group."},{"img":"images/card_248.jpg","n":"Unmasked!","t":"Plot","f":"R","d":"A Plot revealing hidden identities."},{"img":"images/card_138.jpg","n":"Upheaval!","t":"Plot","f":"C","d":"A chaos Plot."},{"img":"images/card_113.jpg","n":"Vatican City","t":"Place","f":"C","d":"A religious-power Place card."},{"img":"images/card_317.jpg","n":"Video Games","t":"Group","f":"C","d":"An entertainment Group."},{"img":"images/card_077.jpg","n":"Volltreffer","t":"Plot","f":"","d":""},{"img":"images/card_295.jpg","n":"Voodoo Economics","t":"Plot","f":"C","d":"A financial Plot (Reagan-era reference)."},{"img":"images/card_368.jpg","n":"Voudonistas","t":"Group","f":"U","d":"A voodoo magical Group."},{"img":"images/card_186.jpg","n":"Vultures","t":"Plot","f":"C","d":"A scavenging Plot."},{"img":"images/card_252.jpg","n":"Wach- und Schießgesellschaften","t":"Group","f":"","d":""},{"img":"images/card_388.jpg","n":"Wall Street","t":"Group","f":"C","d":"A financial-power Group."},{"img":"images/card_062.jpg","n":"War Crimes Trials","t":"Plot","f":"","d":""},{"img":"images/card_178.jpg","n":"Warehouse 23","t":"Resource","f":"U","d":"The legendary SJGames secret storehouse Resource."},{"img":"images/card_112.jpg","n":"Weather Satellite","t":"Resource","f":"U","d":"A Resource boosting weather-based disasters."},{"img":"images/card_261.jpg","n":"Whispering Campaign","t":"Plot","f":"C","d":"A rumor-spreading Plot."},{"img":"images/card_139.jpg","n":"Xanadu","t":"Resource","f":"C","d":"A pleasure-dome Resource."},{"img":"images/card_380.jpg","n":"Yacatisma","t":"Group","f":"","d":""},{"img":"images/card_202.jpg","n":"Zuvieldienstleistende","t":"Plot","f":"","d":""}];
+
+const TC={Illuminati:"#c9a227",Group:"#3b5ea8",Place:"#3f7d5c",Personality:"#9a6cc0",Resource:"#c98a3a",Plot:"#7d8590",Disaster:"#b3402f",Assassination:"#8a2c2c",Card:"#888"};
+const FREQ={C:"Common",U:"Uncommon",R:"Rare",I:"Illuminati Deck",S:"Special"};
+const RARITY_ORDER={I:0,S:1,R:2,U:3,C:4,"":5};
+const RC={
+  C:{bg:"rgba(120,120,120,.12)",bd:"#555",tx:"#888"},
+  U:{bg:"rgba(63,125,92,.14)",bd:"#3f7d5c",tx:"#4a9a6a"},
+  R:{bg:"rgba(154,108,192,.15)",bd:"#9a6cc0",tx:"#b080e0"},
+  I:{bg:"rgba(201,162,39,.14)",bd:"#c9a227",tx:"#c9a227"},
+  S:{bg:"rgba(201,138,58,.14)",bd:"#c98a3a",tx:"#c98a3a"}
+};
+const TYPES=["All","Illuminati","Disaster","Plot","Group","Place","Personality","Resource","Assassination"];
+
+let activeType="All",showFavs=false,query="",sortMode="default",viewMode="grid";
+let currentModalIdx=-1,filteredList=[];
+let favorites=new Set(JSON.parse(localStorage.getItem("inwo-favs")||"[]"));
+
+document.getElementById("total").textContent=DATA.length;
+
+/* STATS */
+function buildStats(){
+  const byType={},byRar={C:0,U:0,R:0,I:0,S:0};
+  DATA.forEach(c=>{byType[c.t]=(byType[c.t]||0)+1;if(c.f)byRar[c.f]=(byRar[c.f]||0)+1;});
+  const inner=document.getElementById("statsInner");inner.innerHTML="";
+  const tot=document.createElement("div");tot.className="stat-group";
+  tot.innerHTML=`<div class="stat-label">Total</div><div class="stat-val" style="color:var(--gold)">${DATA.length}</div>`;
+  inner.appendChild(tot);
+  Object.entries(byType).sort((a,b)=>b[1]-a[1]).forEach(([t,n])=>{
+    const el=document.createElement("div");el.className="stat-group";
+    el.innerHTML=`<div class="stat-label" style="color:${TC[t]||"#888"}">${t}</div><div class="stat-val" style="color:${TC[t]||"#888"};font-size:17px">${n}</div>`;
+    inner.appendChild(el);
+  });
+  const row=document.createElement("div");row.className="rarity-row";
+  Object.entries(byRar).forEach(([r,n])=>{
+    if(!n)return;const rc=RC[r]||{};
+    row.innerHTML+=`<span class="rarity-pip" style="background:${rc.bg};border-color:${rc.bd};color:${rc.tx}">${FREQ[r]}: ${n}</span>`;
+  });
+  inner.appendChild(row);
+}
+buildStats();
+
+/* FILTERS */
+function buildFilters(){
+  const el=document.getElementById("filters");el.innerHTML="";
+  const cnt={};DATA.forEach(c=>{cnt[c.t]=(cnt[c.t]||0)+1;});
+  TYPES.forEach((t,i)=>{
+    const b=document.createElement("button");b.className="chip"+(i===0?" on":"");
+    b.textContent=t+(t==="All"?" ("+DATA.length+")":"  ("+(cnt[t]||0)+")");
+    b.onclick=()=>{activeType=t;showFavs=false;[...el.children].forEach(c=>c.classList.remove("on"));b.classList.add("on");render();};
+    el.appendChild(b);
+  });
+  const fav=document.createElement("button");fav.className="chip fav-chip";fav.id="favChip";
+  updateFavChip(fav);
+  fav.onclick=()=>{
+    showFavs=!showFavs;
+    if(showFavs){activeType="All";[...el.querySelectorAll(".chip:not(.fav-chip)")].forEach(c=>c.classList.remove("on"));fav.classList.add("on");}
+    else{fav.classList.remove("on");el.querySelector(".chip").classList.add("on");}
+    render();
+  };
+  el.appendChild(fav);
+}
+function updateFavChip(chip){
+  const c=chip||document.getElementById("favChip");
+  if(c)c.textContent="♥ Favorites ("+favorites.size+")";
+  document.getElementById("favCount").textContent=favorites.size;
+}
+buildFilters();
+
+/* RENDER */
+function getSorted(){
+  const q=query.toLowerCase().trim();
+  let list=DATA.filter(c=>(activeType==="All"||c.t===activeType)&&(!showFavs||favorites.has(c.img))&&(!q||c.n.toLowerCase().includes(q)||(c.d||"").toLowerCase().includes(q)));
+  if(sortMode==="az")list.sort((a,b)=>a.n.localeCompare(b.n));
+  else if(sortMode==="za")list.sort((a,b)=>b.n.localeCompare(a.n));
+  else if(sortMode==="rarity-asc")list.sort((a,b)=>(RARITY_ORDER[a.f]??5)-(RARITY_ORDER[b.f]??5));
+  else if(sortMode==="rarity-desc")list.sort((a,b)=>(RARITY_ORDER[b.f]??5)-(RARITY_ORDER[a.f]??5));
+  else if(sortMode==="type")list.sort((a,b)=>a.t.localeCompare(b.t)||a.n.localeCompare(b.n));
+  return list;
+}
+function hl(text,q){
+  if(!q)return text;
+  const i=text.toLowerCase().indexOf(q.toLowerCase());
+  if(i===-1)return text;
+  return text.slice(0,i)+"<mark>"+text.slice(i,i+q.length)+"</mark>"+text.slice(i+q.length);
+}
+function render(){
+  filteredList=getSorted();
+  const g=document.getElementById("grid");
+  document.getElementById("count").textContent=filteredList.length+" card"+(filteredList.length!==1?"s":"");
+  g.innerHTML="";
+  if(!filteredList.length){
+    g.innerHTML='<div class="noresult"><div class="nr-eye">👁️</div>No cards match. The conspiracy runs deeper.<br><small style="font-size:10px;margin-top:10px;display:block;opacity:.7">Adjust filters or search to reveal more.</small></div>';
+    return;
+  }
+  const q=query.toLowerCase().trim();
+  const isGrid=viewMode==="grid";
+  filteredList.forEach((c,i)=>{
+    const col=TC[c.t]||"#888";const rc=RC[c.f]||{};const fav=favorites.has(c.img);
+    const el=document.createElement("div");el.className="card";
+    el.style.setProperty("--accent",col);
+    el.style.animationDelay=Math.min(i*5,280)+"ms";
+    const rarBadge=c.f?`<span class="rarity-badge" style="background:${rc.bg||""};border-color:${rc.bd||"#555"};color:${rc.tx||"#888"}">${FREQ[c.f]||c.f}</span>`:"";
+    const nameHtml=hl(c.n,q);
+    if(isGrid){
+      el.innerHTML=`<img loading="lazy" src="${c.img}" alt="${c.n}">
+<button class="fav-btn${fav?" active":""}" data-img="${c.img}">${fav?"♥":"♡"}</button>
+<div class="cap"><div class="cn">${nameHtml}</div><div class="ct">${c.t}</div><div class="card-badges">${rarBadge}</div></div>`;
+    }else{
+      el.innerHTML=`<img loading="lazy" src="${c.img}" alt="${c.n}">
+<div class="cap"><div class="cn">${nameHtml}</div><div class="ct">${c.t}</div><div class="card-badges">${rarBadge}</div></div>
+<button class="fav-btn${fav?" active":""}" data-img="${c.img}">${fav?"♥":"♡"}</button>`;
+    }
+    el.querySelector(".fav-btn").addEventListener("click",e=>{e.stopPropagation();toggleFav(c.img);render();});
+    el.addEventListener("click",()=>{currentModalIdx=i;openModal(c);});
+    g.appendChild(el);
+  });
+}
+
+/* FAVORITES */
+function toggleFav(img){
+  if(favorites.has(img))favorites.delete(img);else favorites.add(img);
+  localStorage.setItem("inwo-favs",JSON.stringify([...favorites]));
+  updateFavChip();
+}
+
+/* TOAST */
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2200);
+}
+
+/* MODAL */
+const modal=document.getElementById("modal");
+function openModal(c){
+  const col=TC[c.t]||"#c9a227";const rc=RC[c.f]||{};
+  document.getElementById("mbox").style.setProperty("--accent",col);
+  const mi=document.getElementById("mimg");mi.src=c.img;mi.alt=c.n;
+  document.getElementById("mt").textContent=c.t;document.getElementById("mt").style.color=col;
+  document.getElementById("mn").textContent=c.n;
+  document.getElementById("md").textContent=c.d||"An original INWO card. (Game text not in this dataset — see the card art above.)";
+  const mf=document.getElementById("mf");
+  const rarLabel=c.f?`<span><b>Rarity:</b> <span style="color:${rc.tx||"#888"}">${FREQ[c.f]||c.f}</span></span>`:"";
+  mf.innerHTML=`<span><b>Type:</b> <span style="color:${col}">${c.t}</span></span>${rarLabel}`;
+  const isFav=favorites.has(c.img);
+  const fb=document.getElementById("mfavBtn");
+  fb.textContent=isFav?"♥ Remove Favorite":"♡ Add to Favorites";
+  fb.className="mfav-btn"+(isFav?" active":"");
+  fb.onclick=()=>{toggleFav(c.img);const nf=favorites.has(c.img);fb.textContent=nf?"♥ Remove Favorite":"♡ Add to Favorites";fb.className="mfav-btn"+(nf?" active":"");render();};
+  document.getElementById("mprev").disabled=currentModalIdx<=0;
+  document.getElementById("mnext").disabled=currentModalIdx>=filteredList.length-1;
+  modal.classList.add("show");document.body.style.overflow="hidden";
+  history.replaceState(null,"","#"+encodeURIComponent(c.n));
+}
+function closeModal(){modal.classList.remove("show");document.body.style.overflow="";history.replaceState(null,"",location.pathname);}
+document.getElementById("mclose").onclick=closeModal;
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
+document.getElementById("mprev").onclick=()=>{if(currentModalIdx>0){currentModalIdx--;openModal(filteredList[currentModalIdx]);}};
+document.getElementById("mnext").onclick=()=>{if(currentModalIdx<filteredList.length-1){currentModalIdx++;openModal(filteredList[currentModalIdx]);}};
+document.addEventListener("keydown",e=>{
+  if(!modal.classList.contains("show"))return;
+  if(e.key==="Escape")closeModal();
+  if(e.key==="ArrowLeft"&&currentModalIdx>0){currentModalIdx--;openModal(filteredList[currentModalIdx]);}
+  if(e.key==="ArrowRight"&&currentModalIdx<filteredList.length-1){currentModalIdx++;openModal(filteredList[currentModalIdx]);}
+});
+document.getElementById("mshareBtn").onclick=()=>{
+  const url=location.href;
+  navigator.clipboard.writeText(url).then(()=>showToast("Link copied to clipboard")).catch(()=>showToast("Copy: "+url));
+};
+document.getElementById("mimg").addEventListener("click",()=>{
+  document.getElementById("zoomImg").src=document.getElementById("mimg").src;
+  document.getElementById("zoomOverlay").classList.add("show");
+});
+document.getElementById("zoomOverlay").addEventListener("click",()=>document.getElementById("zoomOverlay").classList.remove("show"));
+
+/* CONTROLS */
+document.getElementById("search").addEventListener("input",e=>{query=e.target.value;render();});
+document.getElementById("sortSel").addEventListener("change",e=>{sortMode=e.target.value;render();});
+document.getElementById("randomBtn").onclick=()=>{
+  const idx=Math.floor(Math.random()*DATA.length);
+  filteredList=DATA;currentModalIdx=idx;openModal(DATA[idx]);
+};
+document.getElementById("statsBtn").onclick=()=>document.getElementById("statsBar").classList.toggle("open");
+document.getElementById("favHeaderBtn").onclick=()=>{
+  const favChip=document.getElementById("favChip");
+  showFavs=!showFavs;
+  const filtersEl=document.getElementById("filters");
+  if(showFavs){activeType="All";[...filtersEl.querySelectorAll(".chip:not(.fav-chip)")].forEach(c=>c.classList.remove("on"));favChip.classList.add("on");}
+  else{favChip.classList.remove("on");filtersEl.querySelector(".chip").classList.add("on");}
+  render();
+};
+document.getElementById("viewGrid").onclick=()=>{
+  viewMode="grid";document.getElementById("grid").classList.remove("list-view");
+  document.getElementById("viewGrid").classList.add("on");document.getElementById("viewList").classList.remove("on");render();
+};
+document.getElementById("viewList").onclick=()=>{
+  viewMode="list";document.getElementById("grid").classList.add("list-view");
+  document.getElementById("viewList").classList.add("on");document.getElementById("viewGrid").classList.remove("on");render();
+};
+const backTop=document.getElementById("backTop");
+window.addEventListener("scroll",()=>backTop.classList.toggle("vis",scrollY>400));
+backTop.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+
+/* DEEP LINK */
+(()=>{
+  const hash=decodeURIComponent(location.hash.slice(1));
+  if(hash){const card=DATA.find(c=>c.n===hash);if(card){filteredList=DATA;currentModalIdx=DATA.indexOf(card);openModal(card);}}
+})();
+
+render();
+</script>
+</body>
+</html>
